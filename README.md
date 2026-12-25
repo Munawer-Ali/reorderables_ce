@@ -1,16 +1,26 @@
-** Kindly submit PR if you encounter issues and please make sure you're using stable channel releases. <br>
-** Maintaining open source software ain't easy. If you've commercially used this software, please consider [support](https://www.buymeacoffee.com/q5gkeA4t2).
+# reorderables_ce
 
-# reorderables
+[![pub package](https://img.shields.io/pub/v/reorderables_ce.svg)](https://pub.dev/packages/reorderables_ce)
 
-[![pub package](https://img.shields.io/pub/v/reorderables.svg)](https://pub.dartlang.org/packages/reorderables)
-[![Awesome Flutter](https://img.shields.io/badge/Awesome-Flutter-blue.svg?longCache=true&style=flat-square)](https://github.com/Solido/awesome-flutter)
-[![Buy Me A Coffee](https://img.shields.io/badge/Donate-Buy%20Me%20A%20Coffee-yellow.svg)](https://www.buymeacoffee.com/q5gkeA4t2)
+A maintained fork of [reorderables](https://pub.dev/packages/reorderables) by Hansheng Chiu. Drag and drop to reorder the children of a `Wrap`, `Row`, `Column`, `Table` or `SliverList`. The original has not been released since January 2023; this fork keeps the same API and works on current Flutter without deprecation warnings.
 
+## Switching from reorderables
 
-Various reorderable, a.k.a. drag and drop, Flutter widgets, including reorderable table, row, column, wrap, and sliver list, that make their children draggable and 
-reorder them within the widget. Parent widget only need to provide an `onReorder` function that is invoked with the old and new indexes of child being reordered.
+```yaml
+dependencies:
+  reorderables_ce: ^0.7.0
+```
 
+```dart
+import 'package:reorderables_ce/reorderables.dart';
+```
+
+## What's changed in this fork
+
+- Works with current Flutter (no deprecated `onWillAccept` / `MaterialLocalizations` reorder APIs)
+- `ReorderableWrap` no longer leaks a `ScrollController` and doesn't reuse the app's `PrimaryScrollController` for its own scroll view
+- Fixed a crash when a drag ends after the widget was disposed (#194 by @Gorniv)
+- Tests for dragging in `ReorderableColumn` and `ReorderableWrap`
 
 ## Usage
 To use this [package](https://pub.dartlang.org/packages/reorderables), add `reorderables` as a [dependency in your pubspec.yaml file](https://flutter.io/platform-plugins/).
@@ -20,7 +30,7 @@ dependencies:
 ```
 And import the package in your code.
 ``` dart
-import 'package:reorderables/reorderables.dart';
+import 'package:reorderables_ce/reorderables.dart';
 ```
 ## Examples
 
@@ -501,3 +511,15 @@ Your support is very much appreciated. :)
 [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=2L56VGH228QJE)
  or
 [![Say Thanks!](https://img.shields.io/badge/Say%20Thanks-!-1EAEDB.svg)](https://saythanks.io/to/hanshengchiu) 
+
+
+## FAQ
+
+**Is reorderables still maintained?**
+The original `reorderables` package has not had a release since 2023. `reorderables_ce` is a maintained fork with the same widgets and API.
+
+**reorderables ReorderableWrap not working?**
+`ReorderableWrap` works on current Flutter in `reorderables_ce`; dragging is covered by tests. By default items are dragged after a long press, set `needsLongPressDraggable: false` to drag right away.
+
+**Where do I report bugs?**
+On the [issue tracker](https://github.com/Munawer-Ali/reorderables_ce/issues).

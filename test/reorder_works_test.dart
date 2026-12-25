@@ -1,7 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reorderables/reorderables.dart';
+import 'package:reorderables_ce/reorderables.dart';
 
 Widget _box(String id) => SizedBox(
       key: ValueKey(id),

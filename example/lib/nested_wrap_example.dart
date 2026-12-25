@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:reorderables/reorderables.dart';
+import 'package:reorderables_ce/reorderables.dart';
 
 class NestedWrapExample extends StatefulWidget {
   NestedWrapExample({

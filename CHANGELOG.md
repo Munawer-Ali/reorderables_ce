@@ -1,3 +1,12 @@
+## [0.7.0]
+
+First release as `reorderables_ce`, a maintained fork of `reorderables` 0.6.0.
+
+- Requires Dart 3.4 / Flutter 3.22.
+- Replaced deprecated `DragTarget.onWillAccept` / `onAccept` and `MaterialLocalizations` reorder strings.
+- `ReorderableWrap` creates and disposes its own `ScrollController` instead of reusing the `PrimaryScrollController` for its inner scroll view.
+- Guard drag completion after dispose (#194 by @Gorniv).
+
 ## [0.6.0] - 25 Jan 2023.
 * Bugfix: [#174](https://github.com/hanshengchiu/reorderables/pull/174). Fix crashes when using Flutter 3.7 (thanks [luccasclezar](https://github.com/luccasclezar))
 

@@ -6,7 +6,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:reorderables/reorderables.dart';
+import 'package:reorderables_ce/reorderables.dart';
 
 import './passthrough_overlay.dart';
 //import './transitions.dart';
