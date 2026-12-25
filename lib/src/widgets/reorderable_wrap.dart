@@ -407,6 +407,23 @@ class _ReorderableWrapContentState extends State<_ReorderableWrapContent>
   // Controls scrolls and measures scroll progress.
   late ScrollController _scrollController;
 
+  // Created only when no controller is passed, used by the inner scroll view.
+  ScrollController? _ownScrollController;
+
+  ScrollController get _innerScrollController =>
+      widget.controller ?? (_ownScrollController ??= ScrollController());
+
+  // The controller to use for auto scrolling while dragging.
+  ScrollController get _autoScrollController {
+    final inner = _innerScrollController;
+    if (inner.hasClients &&
+        inner.positions.length == 1 &&
+        inner.position.maxScrollExtent > 0) {
+      return inner;
+    }
+    return _scrollController;
+  }
+
   // This controls the entrance of the dragging widget into a new place.
   late AnimationController _entranceController;
 
@@ -498,7 +515,7 @@ class _ReorderableWrapContentState extends State<_ReorderableWrapContent>
   void didChangeDependencies() {
     _scrollController = widget.controller ??
         PrimaryScrollController.maybeOf(context) ??
-        ScrollController();
+        _innerScrollController;
     super.didChangeDependencies();
   }
 
@@ -506,6 +523,7 @@ class _ReorderableWrapContentState extends State<_ReorderableWrapContent>
   void dispose() {
     _entranceController.dispose();
     _ghostController.dispose();
+    _ownScrollController?.dispose();
     super.dispose();
   }
 
@@ -536,7 +554,8 @@ class _ReorderableWrapContentState extends State<_ReorderableWrapContent>
 
   // Scrolls to a target context if that context is not on the screen.
   void _scrollTo(BuildContext context) {
-    if (_scrolling || !_scrollController.hasClients) return;
+    final ScrollController scrollController = _autoScrollController;
+    if (_scrolling || !scrollController.hasClients) return;
     final RenderObject contextObject = context.findRenderObject()!;
     final RenderAbstractViewport viewport =
         RenderAbstractViewport.of(contextObject);
@@ -546,13 +565,13 @@ class _ReorderableWrapContentState extends State<_ReorderableWrapContent>
     final double margin = widget.direction == Axis.horizontal
         ? _dropAreaSize.width
         : _dropAreaSize.height;
-    final double scrollOffset = _scrollController.offset;
+    final double scrollOffset = scrollController.offset;
     final double topOffset = max(
-      _scrollController.position.minScrollExtent,
+      scrollController.position.minScrollExtent,
       viewport.getOffsetToReveal(contextObject, 0.0).offset - margin,
     );
     final double bottomOffset = min(
-      _scrollController.position.maxScrollExtent,
+      scrollController.position.maxScrollExtent,
       viewport.getOffsetToReveal(contextObject, 1.0).offset + margin,
     );
     final bool onScreen =
@@ -560,7 +579,7 @@ class _ReorderableWrapContentState extends State<_ReorderableWrapContent>
     // If the context is off screen, then we request a scroll to make it visible.
     if (!onScreen) {
       _scrolling = true;
-      _scrollController.position
+      scrollController.position
           .animateTo(
         scrollOffset < bottomOffset ? bottomOffset : topOffset,
         duration: _scrollAnimationDuration,
@@ -590,7 +609,6 @@ class _ReorderableWrapContentState extends State<_ReorderableWrapContent>
         runAlignment = WrapAlignment.end;
         break;
       case WrapCrossAlignment.center:
-      default:
 //        crossAxisAlignment = CrossAxisAlignment.center;
         runAlignment = WrapAlignment.center;
         break;
@@ -735,8 +753,8 @@ class _ReorderableWrapContentState extends State<_ReorderableWrapContent>
       // before index+2, which is after the space at index+1.
       void moveAfter() => reorder(index, index + 2);
 
-      final MaterialLocalizations localizations =
-          MaterialLocalizations.of(context);
+      final WidgetsLocalizations localizations =
+          WidgetsLocalizations.of(context);
 
       if (index > 0) {
         semanticsActions[CustomSemanticsAction(
@@ -1020,16 +1038,16 @@ class _ReorderableWrapContentState extends State<_ReorderableWrapContent>
         builder: (BuildContext context, List<int?> acceptedCandidates,
                 List<dynamic> rejectedCandidates) =>
             SizedBox(),
-        onWillAccept: (int? toAccept) => _onWillAccept(toAccept, true),
-        onAccept: (int accepted) {},
+        onWillAcceptWithDetails: (details) => _onWillAccept(details.data, true),
+        onAcceptWithDetails: (DragTargetDetails<int> details) {},
         onLeave: (Object? leaving) {},
       );
       Widget nextDragTarget = DragTarget<int>(
         builder: (BuildContext context, List<int?> acceptedCandidates,
                 List<dynamic> rejectedCandidates) =>
             SizedBox(),
-        onWillAccept: (int? toAccept) => _onWillAccept(toAccept, false),
-        onAccept: (int accepted) {},
+        onWillAcceptWithDetails: (details) => _onWillAccept(details.data, false),
+        onAcceptWithDetails: (DragTargetDetails<int> details) {},
         onLeave: (Object? leaving) {},
       );
 
@@ -1245,7 +1263,8 @@ class _ReorderableWrapContentState extends State<_ReorderableWrapContent>
         child: (widget.buildItemsContainer ?? defaultBuildItemsContainer)(
             context, widget.direction, wrappedChildren),
         padding: widget.padding,
-        controller: _scrollController,
+        controller: _innerScrollController,
+        primary: false,
       );
     }
 //    });

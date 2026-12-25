@@ -1,0 +1,79 @@
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:reorderables/reorderables.dart';
+
+Widget _box(String id) => SizedBox(
+      key: ValueKey(id),
+      width: 80,
+      height: 60,
+      child: Text(id),
+    );
+
+Future<void> _drag(WidgetTester tester, String from, Offset by) async {
+  final gesture = await tester.startGesture(tester.getCenter(find.text(from)));
+  await tester.pump(kLongPressTimeout + const Duration(milliseconds: 100));
+  for (var i = 1; i <= 10; i++) {
+    await gesture.moveBy(by / 10);
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  await gesture.up();
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets('ReorderableColumn moves first item down', (tester) async {
+    final items = ['A', 'B', 'C'];
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: StatefulBuilder(
+          builder: (context, setState) => ReorderableColumn(
+            onReorder: (o, n) => setState(() => items.insert(n, items.removeAt(o))),
+            children: [for (final i in items) _box(i)],
+          ),
+        ),
+      ),
+    ));
+    await _drag(tester, 'A', const Offset(0, 130));
+    expect(items, ['B', 'C', 'A']);
+  });
+
+  testWidgets('ReorderableWrap moves first item to the end', (tester) async {
+    final items = ['A', 'B', 'C'];
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: StatefulBuilder(
+          builder: (context, setState) => ReorderableWrap(
+            onReorder: (o, n) => setState(() => items.insert(n, items.removeAt(o))),
+            children: [for (final i in items) _box(i)],
+          ),
+        ),
+      ),
+    ));
+    await _drag(tester, 'A', const Offset(170, 0));
+    expect(items.first, isNot('A'));
+  });
+
+  testWidgets('ReorderableWrap inside a primary scroll view does not share '
+      'the PrimaryScrollController (#193)', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: PrimaryScrollController(
+        controller: ScrollController(),
+        child: Scaffold(
+          body: ListView(
+            primary: true,
+            children: [
+              ReorderableWrap(
+                onReorder: (o, n) {},
+                children: [_box('A'), _box('B')],
+              ),
+            ],
+          ),
+        ),
+      ),
+    ));
+    expect(tester.takeException(), isNull);
+    await _drag(tester, 'A', const Offset(90, 0));
+    expect(tester.takeException(), isNull);
+  });
+}
