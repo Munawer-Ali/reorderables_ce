@@ -11,9 +11,9 @@ class SizeTransitionWithIntrinsicSize extends SingleChildRenderObjectWidget {
   /// defaults to 0.0, which centers the child along the main axis during the
   /// transition.
   SizeTransitionWithIntrinsicSize({
-    this.axis = .vertical,
+    this.axis = Axis.vertical,
     required this.sizeFactor,
-    AlignmentGeometry axisAlignment = .topStart,
+    double axisAlignment = 0.0,
     Widget? child,
     Key? key,
   }) : super(
@@ -21,7 +21,7 @@ class SizeTransitionWithIntrinsicSize extends SingleChildRenderObjectWidget {
             child: SizeTransition(
               axis: axis,
               sizeFactor: sizeFactor,
-              alignment: axisAlignment,
+              axisAlignment: axisAlignment,
               child: child,
             ));
 

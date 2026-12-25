@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 
-import '../rendering/tabular_flex.dart';
+import '../rendering/tabluar_flex.dart';
 
-class TabularFlex extends Flex {
-  TabularFlex({
+class TabluarFlex extends Flex {
+  TabluarFlex({
     required Axis direction,
     MainAxisAlignment mainAxisAlignment = MainAxisAlignment.start,
     MainAxisSize mainAxisSize = MainAxisSize.max,
@@ -32,8 +32,8 @@ class TabularFlex extends Flex {
   final Decoration? decoration;
 
   @override
-  RenderTabularFlex createRenderObject(BuildContext context) {
-    return RenderTabularFlex(
+  RenderTabluarFlex createRenderObject(BuildContext context) {
+    return RenderTabluarFlex(
       direction: direction,
       mainAxisAlignment: mainAxisAlignment,
       mainAxisSize: mainAxisSize,
@@ -48,7 +48,7 @@ class TabularFlex extends Flex {
 
   @override
   void updateRenderObject(
-      BuildContext context, RenderTabularFlex renderObject) {
+      BuildContext context, RenderTabluarFlex renderObject) {
     renderObject
       ..direction = direction
       ..mainAxisAlignment = mainAxisAlignment
@@ -215,7 +215,7 @@ class TabularFlex extends Flex {
 ///    that may by sized smaller (leaving some remaining room unused).
 ///  * [Spacer], a widget that takes up space proportional to it's flex value.
 ///  * The [catalog of layout widgets](https://flutter.io/widgets/layout/).
-class TabularRow extends TabularFlex {
+class TabluarRow extends TabluarFlex {
   /// Creates a horizontal array of children.
   ///
   /// The [direction], [mainAxisAlignment], [mainAxisSize],
@@ -229,7 +229,7 @@ class TabularRow extends TabularFlex {
   /// unless the row has no children or only one child) or to disambiguate
   /// `start` or `end` values for the [mainAxisAlignment], the [textDirection]
   /// must not be null.
-  TabularRow({
+  TabluarRow({
     MainAxisAlignment mainAxisAlignment = MainAxisAlignment.start,
     MainAxisSize mainAxisSize = MainAxisSize.max,
     CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center,
@@ -415,7 +415,7 @@ class TabularRow extends TabularFlex {
 ///    use a [Column] inside a scrolling container.
 ///  * [Spacer], a widget that takes up space proportional to it's flex value.
 ///  * The [catalog of layout widgets](https://flutter.io/widgets/layout/).
-class TabularColumn extends TabularFlex {
+class TabluarColumn extends TabluarFlex {
   /// Creates a vertical array of children.
   ///
   /// The [direction], [mainAxisAlignment], [mainAxisSize],
@@ -427,7 +427,7 @@ class TabularColumn extends TabularFlex {
   /// any. If there is no ambient directionality, and a text direction is going
   /// to be necessary to disambiguate `start` or `end` values for the
   /// [crossAxisAlignment], the [textDirection] must not be null.
-  TabularColumn({
+  TabluarColumn({
     MainAxisAlignment mainAxisAlignment = MainAxisAlignment.start,
     MainAxisSize mainAxisSize = MainAxisSize.max,
     CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center,

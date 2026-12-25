@@ -13,12 +13,12 @@ bool? _startIsTopLeft(Axis direction, TextDirection? textDirection,
 
 typedef _ChildSizingFunction = double Function(RenderBox child, double extent);
 
-class RenderTabularFlex extends RenderFlex {
+class RenderTabluarFlex extends RenderFlex {
   /// Creates a flex render object.
   ///
   /// By default, the flex layout is horizontal and children are aligned to the
   /// start of the main axis and the center of the cross axis.
-  RenderTabularFlex({
+  RenderTabluarFlex({
     List<RenderBox>? children,
     Axis direction = Axis.horizontal,
     MainAxisSize mainAxisSize = MainAxisSize.max,
@@ -194,9 +194,9 @@ class RenderTabularFlex extends RenderFlex {
               break;
           }
 
-          RenderTabularFlex? tabluarFlexChild =
+          RenderTabluarFlex? tabluarFlexChild =
               _findTabluarFlexDescendant(child);
-          if (tabluarFlexChild is RenderTabularFlex) {
+          if (tabluarFlexChild is RenderTabluarFlex) {
 //            RenderTabluarFlex _child = child as RenderTabluarFlex;
             List<RenderBox> grandchildren =
                 tabluarFlexChild.getChildrenAsList();
@@ -228,9 +228,9 @@ class RenderTabularFlex extends RenderFlex {
         final int flex = _getFlex(child);
         if (flex > 0) {
           double mainSize = spacePerFlex * flex;
-          RenderTabularFlex? tabluarFlexChild =
+          RenderTabluarFlex? tabluarFlexChild =
               _findTabluarFlexDescendant(child);
-          if (tabluarFlexChild is RenderTabularFlex) {
+          if (tabluarFlexChild is RenderTabluarFlex) {
             List<RenderBox> grandchildren =
                 tabluarFlexChild.getChildrenAsList();
             for (int i = 0; i < grandchildren.length; i++) {
@@ -311,29 +311,29 @@ class RenderTabularFlex extends RenderFlex {
   double _getMainSize(RenderBox child) =>
       direction == Axis.horizontal ? child.size.width : child.size.height;
 
-  RenderTabularFlex? _findTabluarFlexDescendant(RenderBox child) {
+  RenderTabluarFlex? _findTabluarFlexDescendant(RenderBox child) {
     RenderObject? curDescendant = child;
     ListQueue<RenderObject> childrenQueue = ListQueue<RenderObject>();
-    while (curDescendant != null && curDescendant is! RenderTabularFlex) {
+    while (curDescendant != null && curDescendant is! RenderTabluarFlex) {
 //      RenderObject firstChildRenderer;
       curDescendant!.visitChildren((RenderObject renderObject) {
 //        firstChildRenderer ??= renderObject;
-        if (curDescendant is! RenderTabularFlex) {
-          if (renderObject is RenderTabularFlex) {
+        if (curDescendant is! RenderTabluarFlex) {
+          if (renderObject is RenderTabluarFlex) {
             curDescendant = renderObject;
           } else {
             childrenQueue.addLast(renderObject);
           }
         }
       });
-      if (curDescendant is! RenderTabularFlex) {
+      if (curDescendant is! RenderTabluarFlex) {
         curDescendant = childrenQueue.isNotEmpty
             ? childrenQueue.removeFirst()
             : null; //firstChildRenderer;
       }
     }
 
-    return curDescendant == null ? null : curDescendant as RenderTabularFlex;
+    return curDescendant == null ? null : curDescendant as RenderTabluarFlex;
   }
 
   @override
@@ -349,10 +349,10 @@ class RenderTabularFlex extends RenderFlex {
 //    debugPrint('${DateTime.now().toString().substring(5, 22)} tabluar_flex.dart(369) $this.performLayout');
     Map<int, double> maxGrandchildrenCrossSize = {};
 
-    Map<RenderBox, RenderTabularFlex> tabluarFlexDescendants = {};
+    Map<RenderBox, RenderTabluarFlex> tabluarFlexDescendants = {};
 
     void _layoutChild(RenderBox child, BoxConstraints constraints) {
-      RenderTabularFlex? tabluarFlexChild = _findTabluarFlexDescendant(child);
+      RenderTabluarFlex? tabluarFlexChild = _findTabluarFlexDescendant(child);
 //      debugPrint('this:$this _layoutChild: child:$child tabluarFlexChild:$tabluarFlexChild');
       if (tabluarFlexChild != null) {
         //when this is laying out its child (and descendants), this function will be called. So that we can get the grandchild's size
@@ -506,7 +506,7 @@ class RenderTabularFlex extends RenderFlex {
               '$addendum'
               'If this message did not help you determine the problem, consider using debugDumpRenderTree():\n'
               '  https://flutter.io/debugging/#rendering-layer\n'
-              '  https://docs.flutter.io/flutter/rendering/debugDumpRenderTree.html\n'
+              '  http://docs.flutter.io/flutter/rendering/debugDumpRenderTree.html\n'
               'If none of the above helps enough to fix this problem, please don\'t hesitate to file a bug:\n'
               '  https://github.com/flutter/flutter/issues/new?template=BUG.md');
         }());
@@ -679,7 +679,7 @@ class RenderTabularFlex extends RenderFlex {
             callbackCalled = true;
           }
 
-          RenderTabularFlex tabluarFlexChild = tabluarFlexDescendants[child]!;
+          RenderTabluarFlex tabluarFlexChild = tabluarFlexDescendants[child]!;
           tabluarFlexChild.layoutCallbackQueue.addLast(_childLayoutCallback);
           tabluarFlexChild.minMainSizesQueue.addLast(maxGrandchildrenCrossSize);
           tabluarFlexChild.layout(innerConstraints, parentUsesSize: true);

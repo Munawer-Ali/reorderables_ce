@@ -4,7 +4,7 @@
 
 import 'dart:math';
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
 import './passthrough_overlay.dart';
@@ -424,6 +424,7 @@ class _ReorderableFlexContentState extends State<_ReorderableFlexContent>
             children: children,
             mainAxisAlignment: widget.mainAxisAlignment);
       case Axis.vertical:
+      default:
         return Column(
             mainAxisSize: MainAxisSize.min,
             children: children,
@@ -502,7 +503,8 @@ class _ReorderableFlexContentState extends State<_ReorderableFlexContent>
       // before index+2, which is after the space at index+1.
       void moveAfter() => reorder(index, index + 2);
 
-      final WidgetsLocalizations localizations = WidgetsLocalizations.of(context);
+      final MaterialLocalizations localizations =
+          MaterialLocalizations.of(context);
 
       if (index > 0) {
         semanticsActions[CustomSemanticsAction(
@@ -722,8 +724,8 @@ class _ReorderableFlexContentState extends State<_ReorderableFlexContent>
     return Builder(builder: (BuildContext context) {
       Widget dragTarget = DragTarget<int>(
         builder: buildDragTarget,
-        onWillAcceptWithDetails: (DragTargetDetails<int>? toAccept) {
-          bool willAccept = _dragStartIndex == toAccept!.data && toAccept.data != index;
+        onWillAccept: (int? toAccept) {
+          bool willAccept = _dragStartIndex == toAccept && toAccept != index;
 
 //          debugPrint('${DateTime.now().toString().substring(5, 22)} reorderable_flex.dart(609) $this._wrap: '
 //            'onWillAccept: toAccept:$toAccept return:$willAccept _nextIndex:$_nextIndex index:$index _currentIndex:$_currentIndex _dragStartIndex:$_dragStartIndex');
@@ -749,7 +751,7 @@ class _ReorderableFlexContentState extends State<_ReorderableFlexContent>
           // If the target is not the original starting point, then we will accept the drop.
           return willAccept; //_dragging == toAccept && toAccept != toWrap.key;
         },
-        onAcceptWithDetails: (DragTargetDetails<int> accepted) {},
+        onAccept: (int accepted) {},
         onLeave: (Object? leaving) {},
       );
 
@@ -918,6 +920,7 @@ class _ReorderableFlexContentState extends State<_ReorderableFlexContent>
       case Axis.horizontal:
         return Row(children: children);
       case Axis.vertical:
+      default:
         return Column(children: children);
     }
   }
