@@ -1,7 +1,7 @@
 name: reorderables_ce
 description: >-
   Maintained fork of reorderables. Drag and drop to reorder Flutter Wrap, Row, Column, Table and SliverList children, updated for current Flutter.
-version: 0.7.0
+version: 0.7.1
 repository: https://github.com/Munawer-Ali/reorderables_ce
 issue_tracker: https://github.com/Munawer-Ali/reorderables_ce/issues
 topics:

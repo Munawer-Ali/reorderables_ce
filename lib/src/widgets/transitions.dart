@@ -21,6 +21,7 @@ class SizeTransitionWithIntrinsicSize extends SingleChildRenderObjectWidget {
             child: SizeTransition(
               axis: axis,
               sizeFactor: sizeFactor,
+              // ignore: deprecated_member_use
               axisAlignment: axisAlignment,
               child: child,
             ));
