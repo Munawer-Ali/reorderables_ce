@@ -1,3 +1,7 @@
+## [0.7.2]
+
+* README: keeping an item in place with `ReorderableWidget(reorderable: false)` (#89), with a test.
+
 ## [0.7.1]
 
 * Imports `package:flutter/widgets.dart` wherever Material isn't needed, so the package analyzes cleanly on Flutter 3.47+ (Material moving to `material_ui`) and still supports older Flutter versions.

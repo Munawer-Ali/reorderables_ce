@@ -8,7 +8,7 @@ A maintained fork of [reorderables](https://pub.dev/packages/reorderables) by Ha
 
 ```yaml
 dependencies:
-  reorderables_ce: ^0.7.0
+  reorderables_ce: ^0.7.2
 ```
 
 ```dart
