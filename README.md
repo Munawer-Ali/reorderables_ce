@@ -398,6 +398,27 @@ class _NestedWrapExampleState extends State<NestedWrapExample> {
 
 <img src="https://github.com/hanshengchiu/reorderables/blob/master/example/gifs/nested_reorderable_wrap_small.gif?raw=true" width="360" title="Nested ReorderableWrap">
 
+### Items that can't be moved
+
+Wrap a child in `ReorderableWidget` with `reorderable: false` to keep it out of dragging, for example an "add photo" tile at the end of a grid. It works in `ReorderableWrap`, `ReorderableColumn` and `ReorderableRow`.
+
+```dart
+ReorderableWrap(
+  onReorder: (oldIndex, newIndex) {
+    if (newIndex >= photos.length) return;
+    setState(() => photos.insert(newIndex, photos.removeAt(oldIndex)));
+  },
+  children: [
+    for (final photo in photos) PhotoTile(photo, key: ValueKey(photo.id)),
+    ReorderableWidget(
+      key: const ValueKey('add'),
+      reorderable: false,
+      child: AddPhotoTile(),
+    ),
+  ],
+)
+```
+
 ### ReorderableColumn example #1
 
 ``` dart
