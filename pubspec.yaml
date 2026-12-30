@@ -1,14 +1,15 @@
 name: reorderables_ce
 description: >-
   Maintained fork of reorderables. Drag and drop to reorder Flutter Wrap, Row, Column, Table and SliverList children, updated for current Flutter.
-version: 0.7.2
+version: 0.7.3
 repository: https://github.com/Munawer-Ali/reorderables_ce
 issue_tracker: https://github.com/Munawer-Ali/reorderables_ce/issues
 topics:
   - reorderable
   - drag-and-drop
-  - wrap
+  - grid
   - list
+  - ui
 
 environment:
   sdk: ^3.4.0
@@ -58,3 +59,7 @@ flutter:
   #
   # For details regarding fonts in packages, see
   # https://flutter.io/custom-fonts/#from-packages
+
+screenshots:
+  - description: 'ReorderableWrap while dragging a tile'
+    path: screenshots/reorderables.png

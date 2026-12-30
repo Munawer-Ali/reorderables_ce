@@ -4,11 +4,13 @@
 
 A maintained fork of [reorderables](https://pub.dev/packages/reorderables) by Hansheng Chiu. Drag and drop to reorder the children of a `Wrap`, `Row`, `Column`, `Table` or `SliverList`. The original has not been released since January 2023; this fork keeps the same API and works on current Flutter without deprecation warnings.
 
+<img src="https://raw.githubusercontent.com/Munawer-Ali/reorderables_ce/main/screenshots/reorderables.png" width="360" alt="ReorderableWrap while dragging a tile" />
+
 ## Switching from reorderables
 
 ```yaml
 dependencies:
-  reorderables_ce: ^0.7.2
+  reorderables_ce: ^0.7.3
 ```
 
 ```dart

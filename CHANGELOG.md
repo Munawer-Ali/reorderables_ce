@@ -1,3 +1,7 @@
+## [0.7.3]
+
+* Screenshot on pub.dev and in the README, topics for pub.dev search.
+
 ## [0.7.2]
 
 * README: keeping an item in place with `ReorderableWidget(reorderable: false)` (#89), with a test.
