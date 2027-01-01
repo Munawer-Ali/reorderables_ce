@@ -98,9 +98,10 @@ class ReorderableSliverChildBuilderDelegate extends SliverChildBuilderDelegate
     if (addRepaintBoundaries) child = RepaintBoundary.wrap(child, index);
     if (addSemanticIndexes) {
       final int? semanticIndex = semanticIndexCallback(child, index);
-      if (semanticIndex != null)
+      if (semanticIndex != null) {
         child = IndexedSemantics(
             index: semanticIndex + semanticIndexOffset, child: child);
+      }
     }
 //    if (addAutomaticKeepAlives)
 //      child = AutomaticKeepAlive(child: child);
@@ -167,9 +168,10 @@ class ReorderableSliverChildListDelegate extends SliverChildListDelegate
     if (addRepaintBoundaries) child = RepaintBoundary.wrap(child, index);
     if (addSemanticIndexes) {
       final int? semanticIndex = semanticIndexCallback(child, index);
-      if (semanticIndex != null)
+      if (semanticIndex != null) {
         child = IndexedSemantics(
             index: semanticIndex + semanticIndexOffset, child: child);
+      }
     }
 //    if (addAutomaticKeepAlives)
 //      child = AutomaticKeepAlive(child: child);
@@ -607,9 +609,11 @@ class _ReorderableSliverListState extends State<ReorderableSliverList>
     // Places the value from startIndex one space before the element at endIndex.
     void _reorder(int startIndex, int endIndex) {
 //      debugPrint('startIndex:$startIndex endIndex:$endIndex');
-      if (startIndex != endIndex)
+      if (startIndex != endIndex) {
         widget.onReorder(startIndex, endIndex);
-      else if (widget.onNoReorder != null) widget.onNoReorder!(startIndex);
+      } else if (widget.onNoReorder != null) {
+        widget.onNoReorder!(startIndex);
+      }
       // Animates leftover space in the drop area closed.
       // TODO(djshuckerow): bring the animation in line with the Material
       // specifications.

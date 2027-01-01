@@ -701,9 +701,11 @@ class _ReorderableWrapContentState extends State<_ReorderableWrapContent>
     // Places the value from startIndex one space before the element at endIndex.
     void _reorder(int startIndex, int endIndex) {
 //      debugPrint('_reorder: startIndex:$startIndex endIndex:$endIndex');
-      if (startIndex != endIndex)
+      if (startIndex != endIndex) {
         widget.onReorder(startIndex, endIndex);
-      else if (widget.onNoReorder != null) widget.onNoReorder!(startIndex);
+      } else if (widget.onNoReorder != null) {
+        widget.onNoReorder!(startIndex);
+      }
       // Animates leftover space in the drop area closed.
       // TODO(djshuckerow): bring the animation in line with the Material
       // specifications.

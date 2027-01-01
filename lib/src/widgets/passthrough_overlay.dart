@@ -528,8 +528,9 @@ class _RenderTheatre extends RenderBox
         ContainerRenderObjectMixin<RenderBox, StackParentData> {
   @override
   void setupParentData(RenderObject child) {
-    if (child.parentData is! StackParentData)
+    if (child.parentData is! StackParentData) {
       child.parentData = StackParentData();
+    }
   }
 
   // Because both RenderObjectWithChildMixin and ContainerRenderObjectMixin

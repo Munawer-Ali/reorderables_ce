@@ -470,12 +470,16 @@ class RenderTabluarFlex extends RenderFlex {
             switch (direction) {
               case Axis.horizontal:
                 while (!node!.constraints.hasBoundedWidth &&
-                    node.parent is RenderBox) node = node.parent as RenderBox;
+                    node.parent is RenderBox) {
+                  node = node.parent as RenderBox;
+                }
                 if (!node.constraints.hasBoundedWidth) node = null;
                 break;
               case Axis.vertical:
                 while (!node!.constraints.hasBoundedHeight &&
-                    node.parent is RenderBox) node = node.parent as RenderBox;
+                    node.parent is RenderBox) {
+                  node = node.parent as RenderBox;
+                }
                 if (!node.constraints.hasBoundedHeight) node = null;
                 break;
             }
@@ -632,15 +636,17 @@ class RenderTabluarFlex extends RenderFlex {
         }
         if (crossAxisAlignment == CrossAxisAlignment.baseline) {
           assert(() {
-            if (textBaseline == null)
+            if (textBaseline == null) {
               throw FlutterError(
                   'To use FlexAlignItems.baseline, you must also specify which baseline to use using the "baseline" argument.');
+            }
             return true;
           }());
           final double? distance =
               child.getDistanceToBaseline(textBaseline!, onlyReal: true);
-          if (distance != null)
+          if (distance != null) {
             maxBaselineDistance = math.max(maxBaselineDistance, distance);
+          }
         }
         final FlexParentData childParentData =
             child.parentData! as FlexParentData;
@@ -789,8 +795,9 @@ class RenderTabluarFlex extends RenderFlex {
             assert(textBaseline != null);
             final double? distance =
                 child.getDistanceToBaseline(textBaseline!, onlyReal: true);
-            if (distance != null)
+            if (distance != null) {
               childCrossPosition = maxBaselineDistance - distance;
+            }
           }
           break;
       }
