@@ -1,3 +1,7 @@
+## [0.7.4]
+
+* Analysis fixes (braces).
+
 ## [0.7.3]
 
 * Screenshot on pub.dev and in the README, topics for pub.dev search.
