@@ -1,3 +1,7 @@
+## [0.7.5]
+
+* Analysis fix (isNotEmpty).
+
 ## [0.7.4]
 
 * Analysis fixes (braces).
