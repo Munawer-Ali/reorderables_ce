@@ -473,7 +473,7 @@ class _ReorderableSliverListState extends State<ReorderableSliverList>
       var updateIndexes = updateIndexSet.toList();
 
       void _setState() {
-        if (updateIndexes.length > 0) {
+        if (updateIndexes.isNotEmpty) {
           int index = updateIndexes.removeLast();
           if (_setStateMap[index] == null) {
 //            debugPrint('${DateTime.now().toString().substring(5, 22)} reorderable_sliver.dart(394) $this._setState: index:$index _setStateMap:$_setStateMap');
@@ -652,7 +652,7 @@ class _ReorderableSliverListState extends State<ReorderableSliverList>
         var updateIndexes = updateIndexSet.toList();
 
         void _setState() {
-          if (updateIndexes.length > 0) {
+          if (updateIndexes.isNotEmpty) {
             int index = updateIndexes.removeLast();
             _setStateMap[index]!(_setState);
           } else {
